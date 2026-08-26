@@ -1,0 +1,101 @@
+global:
+  edition: ce
+
+  hosts:
+    domain: gitlab.local
+    https: false
+
+  gatewayApi:
+    enabled: false
+    installEnvoy: false
+    configureCertmanager: false
+
+  ingress:
+    enabled: false
+    configureCertmanager: false
+
+  psql:
+    host: gitlab-postgresql
+    port: 5432
+    database: gitlabhq_production
+    username: gitlab
+    password:
+      secret: gitlab-postgresql
+      key: password
+
+  redis:
+    host: gitlab-redis-master
+    port: 6379
+    auth:
+      enabled: true
+      secret: gitlab-redis
+      key: redis-password
+
+  registry:
+    bucket: gitlab-registry
+
+  appConfig:
+    object_store:
+      enabled: true
+      proxy_download: true
+      connection:
+        secret: gitlab-object-storage
+        key: connection
+
+    artifacts:
+      bucket: gitlab-artifacts
+
+    lfs:
+      bucket: gitlab-lfs
+
+    uploads:
+      bucket: gitlab-uploads
+
+    packages:
+      bucket: gitlab-packages
+
+    externalDiffs:
+      bucket: gitlab-external-diffs
+
+    terraformState:
+      bucket: gitlab-terraform-state
+
+    dependencyProxy:
+      bucket: gitlab-dependency-proxy
+
+    backups:
+      bucket: gitlab-backups
+      tmpBucket: gitlab-backup-tmp
+      objectStorage:
+        backend: s3
+
+installCertmanager: false
+
+certmanager:
+  installCRDs: false
+
+nginx-ingress:
+  enabled: false
+
+gitlab-runner:
+  install: false
+
+prometheus:
+  install: false
+
+registry:
+  storage:
+    secret: gitlab-registry-storage
+    key: config
+
+gitlab:
+  kas:
+    enabled: false
+  
+  toolbox:
+    backups:
+      objectStorage:
+        backend: s3
+        config:
+          secret: gitlab-backup-storage
+          key: config

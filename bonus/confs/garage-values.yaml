@@ -1,0 +1,12 @@
+garage:
+  replicationFactor: 1
+
+deployment:
+  replicaCount: 1
+
+persistence:
+  meta:
+    size: 100Mi
+
+  data:
+    size: 5Gi

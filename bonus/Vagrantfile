@@ -1,0 +1,19 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-24.04"
+
+  config.vm.define "nkarapetB" do |server|
+    server.vm.hostname = "nkarapetB"
+
+    server.vm.network "private_network",
+      ip: "192.168.56.120"
+
+    server.vm.provider "virtualbox" do |vb|
+      vb.name = "iot-bonus"
+      vb.cpus = 6
+      vb.memory = 12288
+    end
+
+    server.vm.provision "shell", path: "scripts/setup.sh"
+
+  end
+end
